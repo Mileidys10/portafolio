@@ -38,6 +38,16 @@ class TestPortfolioIntegrity(unittest.TestCase):
         for sec in required_sections:
             self.assertIn(sec, content, f"Falta sección obligatoria: {sec}")
 
+        # Consentimiento, privacidad y cifra verificada de DevCards
+        self.assertIn('id="contact-consent"', content, "Falta casilla de consentimiento")
+        self.assertIn('privacy.html', content, "Falta enlace a privacy.html")
+        self.assertIn('1.295', content, "Falta cifra real de DevCards (1.295)")
+
+        # Elementos eliminados por auditoría
+        removed = ["100% Testing", "100% Tests Pass", "0 vulnerabilidades", "284+", "skill-bar-track", "hero-stat-chips", "📱", "⚙️", "🧠"]
+        for item in removed:
+            self.assertNotIn(item, content, f"No debe aparecer en index.html: {item}")
+
     def test_02_css_design_system(self):
         css_path = os.path.join(PORTFOLIO_DIR, "css", "style.css")
         vars_path = os.path.join(PORTFOLIO_DIR, "css", "variables.css")
@@ -55,6 +65,7 @@ class TestPortfolioIntegrity(unittest.TestCase):
         self.assertIn("--gradient-brand", content, "Falta gradiente de marca")
         self.assertIn("[data-theme=\"light\"]", content, "Falta soporte para tema claro")
         self.assertIn("@media", content, "Faltan media queries responsivas")
+        self.assertIn(".term-badge", content, "Faltan estilos para .term-badge")
 
     def test_03_js_logic_and_projects(self):
         js_path = os.path.join(PORTFOLIO_DIR, "js", "app.js")
@@ -72,6 +83,12 @@ class TestPortfolioIntegrity(unittest.TestCase):
         self.assertIn("cinemastellar", content, "Falta proyecto CinemaStellar")
         self.assertIn("minddump", content, "Falta proyecto MindDump")
         self.assertIn("agente-enfermeria", content, "Falta proyecto Agente Enfermeria")
+
+        # Solo DevCards debe llevar demo en vivo y cifra real 1.295
+        self.assertIn("https://mileidys10.github.io/devcards_ai/", content, "Falta demo de DevCards")
+        self.assertEqual(content.count("demo:"), 1, "Solo DevCards debe tener campo demo")
+        self.assertIn("1.295", content, "Falta cifra 1.295 en DevCards")
+        self.assertNotIn("284", content, "No debe quedar la cifra desactualizada 284")
 
         # Comandos de terminal
         self.assertIn("help:", content, "Falta comando help en CLI")
@@ -124,6 +141,7 @@ class TestPortfolioIntegrity(unittest.TestCase):
             base_url = f"http://127.0.0.1:{test_port}"
             endpoints = [
                 "/index.html",
+                "/privacy.html",
                 "/css/style.css",
                 "/js/app.js",
                 "/assets/images/tinder_app_preview.jpg",
@@ -141,6 +159,34 @@ class TestPortfolioIntegrity(unittest.TestCase):
         finally:
             server.shutdown()
             server.server_close()
+
+    def test_06_privacy_page_and_consent(self):
+        privacy_path = os.path.join(PORTFOLIO_DIR, "privacy.html")
+        index_path = os.path.join(PORTFOLIO_DIR, "index.html")
+        self.assertTrue(os.path.exists(privacy_path), "privacy.html no existe")
+
+        with open(privacy_path, "r", encoding="utf-8") as f:
+            privacy_html = f.read()
+        with open(index_path, "r", encoding="utf-8") as f:
+            index_html = f.read()
+
+        for expected in [
+            "Política de Privacidad",
+            "Nombre",
+            "Correo electrónico",
+            "Mensaje",
+            "FormSubmit",
+            "https://formsubmit.co/privacy.pdf",
+            "agamezmileidys@gmail.com",
+            "index.html"
+        ]:
+            self.assertIn(expected, privacy_html, f"Falta en privacy.html: {expected}")
+
+        self.assertIn('id="contact-consent"', index_html, "Falta checkbox de consentimiento")
+        self.assertIn('required', index_html[index_html.index('id="contact-consent"'):index_html.index('id="contact-consent"') + 120],
+                      "El checkbox de consentimiento debe ser obligatorio")
+        self.assertIn("Acepto que mis datos se usen solo para responder este mensaje", index_html,
+                      "Falta texto exacto de consentimiento")
 
 if __name__ == "__main__":
     unittest.main()

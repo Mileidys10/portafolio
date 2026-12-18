@@ -66,8 +66,8 @@
   --bg-glass: rgba(249, 247, 243, 0.92);        /* frosted warm cream */
   
   --text-primary: var(--color-ink-black);       /* #17191c primary dark ink */
-  --text-secondary: var(--color-slate-gray);    /* #777b86 */
-  --text-muted: var(--color-ash-gray);          /* #979799 */
+  --text-secondary: #525660;
+  --text-muted: #5f636e;
   --text-invert: var(--color-paper-white);      /* #ffffff */
 
   --border-subtle: rgba(23, 25, 28, 0.08);     /* hairline divider */
@@ -96,8 +96,8 @@
   --bg-glass: rgba(23, 25, 28, 0.90);
 
   --text-primary: var(--color-paper-warm);      /* #f9f7f3 */
-  --text-secondary: var(--color-smoke-gray);    /* #a3a6af */
-  --text-muted: var(--color-slate-gray);        /* #777b86 */
+  --text-secondary: #b8bcc5;
+  --text-muted: #9da1ab;
   --text-invert: var(--color-ink-black);
 
   --border-subtle: rgba(255, 255, 255, 0.08);

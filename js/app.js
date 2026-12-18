@@ -26,20 +26,20 @@ const PROJECTS = [
     category: 'mobile',
     badge: 'Mobile & Cloud',
     image: 'assets/images/tinder_app_preview.jpg',
-    summary: 'Aplicacion movil de citas cross-platform con fisica tactil de tarjetas, Supabase en tiempo real, chat interactivo y soporte Android nativo.',
+    summary: 'Aplicación móvil de citas cross-platform con física táctil de tarjetas, Supabase en tiempo real, chat interactivo y soporte Android nativo.',
     tags: ['Ionic', 'Angular', 'TypeScript', 'Capacitor', 'Supabase', 'Android'],
     github: 'https://github.com/Mileidys10/TinderApp',
-    architecture: 'Arquitectura modular en Angular con servicios desacoplados para Auth, Query y Realtime. Persistencia en Supabase BaaS con politicas RLS (Row Level Security).',
+    architecture: 'Arquitectura modular en Angular con servicios desacoplados para Auth, Query y Realtime. Persistencia en Supabase BaaS con políticas RLS (Row Level Security).',
     challenges: [
-      'Animacion de deslizamiento de cartas a 60 FPS con rotacion angular proporcional.',
-      'Sincronizacion en vivo de salas de chat y deteccion inmediata de matches mutuos.',
-      'Carga y optimizacion de fotografias de perfil en cliente antes del guardado en Supabase Storage.'
+      'Animación de deslizamiento de cartas a 60 FPS con rotación angular proporcional.',
+      'Sincronización en vivo de salas de chat y detección inmediata de matches mutuos.',
+      'Carga y optimización de fotografías de perfil en cliente antes del guardado en Supabase Storage.'
     ],
     features: [
-      'Deck tactil swipeable (Like, Pass, SuperLike)',
+      'Deck táctil swipeable (Like, Pass, SuperLike)',
       'Modal de Match festivo con apertura inmediata a chat',
-      'Salas de mensajeria con actualizacion en tiempo real',
-      'Soporte bilingue y exportacion nativa a Android APK'
+      'Salas de mensajería con actualización en tiempo real',
+      'Soporte bilingüe y exportación nativa a Android APK'
     ]
   },
   {
@@ -51,14 +51,14 @@ const PROJECTS = [
     summary: 'Plataforma e-commerce de fragancias exclusivas con Spring Boot 3, Spring Security 6 (JWT), PostgreSQL, Docker y frontend reactivo en Angular.',
     tags: ['Java 17', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL', 'Docker', 'Angular'],
     github: 'https://github.com/Mileidys10/Tienda-de-Perfumes',
-    architecture: 'Arquitectura en capas (Controller, Service, Repository, DTO) con validacion Jakarta, envio transaccional de correos con Thymeleaf y contenedorizacion completa con Docker Compose.',
+    architecture: 'Arquitectura en capas (Controller, Service, Repository, DTO) con validación Jakarta, envío transaccional de correos con Thymeleaf y contenedorización completa con Docker Compose.',
     challenges: [
-      'Diseno de seguridad stateless con JWT y filtrado de autorizacion por perfiles (RBAC).',
-      'Pipeline de moderacion automatica de resenas y almacenamiento de imagenes.',
-      'Gestion de estados del pedido (Pending, Paid, Shipped, Delivered) y transacciones ACID.'
+      'Diseño de seguridad stateless con JWT y filtrado de autorización por perfiles (RBAC).',
+      'Pipeline de moderación automática de reseñas y almacenamiento de imágenes.',
+      'Gestión de estados del pedido (Pending, Paid, Shipped, Delivered) y transacciones ACID.'
     ],
     features: [
-      'Catalogo de lujo con filtros por notas olfativas y marcas',
+      'Catálogo de lujo con filtros por notas olfativas y marcas',
       'Carrito de compras reactivo con checkout simulado',
       'Correos HTML transaccionales automatizados con Thymeleaf',
       'Despliegue unificado con Docker Compose'
@@ -70,20 +70,21 @@ const PROJECTS = [
     category: 'ai',
     badge: 'AI & Fullstack',
     image: 'assets/images/devcards_ai_preview.jpg',
-    summary: 'Plataforma de estudio con 284 tarjetas tecnicas en 10 materias de ingenieria, quizzes interactivos, analogias y motor dual de IA (Gemini + Offline).',
+    summary: 'Plataforma de estudio con 1.295 tarjetas técnicas en 10 materias de ingeniería, quizzes interactivos, analogías y motor dual de IA (Gemini + Offline).',
     tags: ['FastAPI', 'Python', 'Google Gemini', 'Docker', 'Pydantic'],
     github: 'https://github.com/Mileidys10/devcards_ai',
-    architecture: 'Backend en FastAPI con validacion estricta de esquemas JSON con Pydantic. Motor de inferencia dual con Google Gemini API y generador sintetico determinista offline.',
+    demo: 'https://mileidys10.github.io/devcards_ai/',
+    architecture: 'Backend en FastAPI con validación estricta de esquemas JSON con Pydantic. Motor de inferencia dual con Google Gemini API y generador sintético determinista offline.',
     challenges: [
-      'Filtrado instantaneo en memoria para 284 tarjetas con latencia inferior a 5ms.',
-      'Diseno de prompts estructurados para quizzes de 4 opciones validos con Gemini.',
-      'Arquitectura de fallback automatico ante fallas o falta de API keys.'
+      'Filtrado instantáneo en memoria para 1.295 tarjetas sin recarga de página.',
+      'Diseño de prompts estructurados para quizzes de 4 opciones válidos con Gemini.',
+      'Arquitectura de fallback automático ante fallas o falta de API keys.'
     ],
     features: [
-      '284 flashcards en 10 disciplinas (Java, Python, Docker, SQL, IA, etc.)',
+      '1.295 flashcards en 10 disciplinas (Java, Python, Docker, SQL, IA, etc.)',
       'Efectos 3D de volteo de tarjeta y quizzes con feedback visual',
-      'Generacion en caliente de tarjetas tecnicas mediante Google Gemini',
-      '100% de cobertura en tests automatizados unitarios'
+      'Generación en caliente de tarjetas técnicas mediante Google Gemini',
+      'Pruebas automatizadas para validación de esquemas y generación de tarjetas'
     ]
   },
   {
@@ -92,20 +93,20 @@ const PROJECTS = [
     category: 'ai',
     badge: 'Computer Vision & Gaming',
     image: 'assets/images/videogame_pose_preview.jpg',
-    summary: 'Videojuego de combate multijugador por vision computacional en tiempo real donde los jugadores disparan rayos usando poses corporales frente a la camara.',
+    summary: 'Videojuego de combate multijugador por visión computacional en tiempo real donde los jugadores disparan rayos usando poses corporales frente a la cámara.',
     tags: ['Python', 'YOLOv8-Pose', 'MediaPipe', 'Docker', 'OpenCV'],
     github: 'https://github.com/Mileidys10/videogame_pose',
-    architecture: 'Patron Strategy desacoplado con soporte intercambiable entre YOLOv8-Pose y MediaPipe Tasks API. Motor de fisica de proyectiles continuos y sintetizador de audio procedimental offline.',
+    architecture: 'Patrón Strategy desacoplado con soporte intercambiable entre YOLOv8-Pose y MediaPipe Tasks API. Motor de física de proyectiles continuos y sintetizador de audio procedimental offline.',
     challenges: [
-      'Estimacion y seguimiento de poses corporales multiples a 60 FPS en resolucion 1080p.',
-      'Filtro de estabilizacion biomecanica con debounce temporal para evitar falsos positivos.',
-      'Deteccion precisa de gestos: Kamehameha, escudo defensivo y recarga de Ki.'
+      'Estimación y seguimiento de poses corporales múltiples a 60 FPS en resolución 1080p.',
+      'Filtro de estabilización biomecánica con debounce temporal para evitar falsos positivos.',
+      'Detección precisa de gestos: Kamehameha, escudo defensivo y recarga de Ki.'
     ],
     features: [
       'Modo combate multijugador local de 2 a 4 jugadores',
-      'Mecanica de choque de rayos energeticos (Beam Struggle)',
+      'Mecánica de choque de rayos energéticos (Beam Struggle)',
       'Audio procedimental sintetizado sin archivos externos',
-      'HUD reactivo con esqueletos ciberneticos superpuestos'
+      'HUD reactivo con esqueletos cibernéticos superpuestos'
     ]
   },
   {
@@ -117,11 +118,11 @@ const PROJECTS = [
     summary: 'Agente conversacional empresarial para Telegram conectado a BD relacionales para consultar stock, registrar movimientos Kardex y emitir reportes PDF.',
     tags: ['Python', 'SQLAlchemy', 'Telegram API', 'Docker', 'ReportLab'],
     github: 'https://github.com/Mileidys10/telegram_erp_agent',
-    architecture: 'Bot asincrono con control de acceso por roles (RBAC), transacciones ACID en SQLAlchemy, reportes ejecutivos PDF con ReportLab y consultas en lenguaje natural con Gemini Function Calling.',
+    architecture: 'Bot asíncrono con control de acceso por roles (RBAC), transacciones ACID en SQLAlchemy, reportes ejecutivos PDF con ReportLab y consultas en lenguaje natural con Gemini Function Calling.',
     challenges: [
-      'Aislamiento de permisos estrictos por usuario de Telegram (Almacen, Ventas, Gerencia).',
-      'Auditoria y trazabilidad completa de cada movimiento de stock en Kardex.',
-      'Generacion de PDFs con tablas y graficos vectoriales generados dinamicamente.'
+      'Aislamiento de permisos estrictos por usuario de Telegram (Almacén, Ventas, Gerencia).',
+      'Auditoría y trazabilidad completa de cada movimiento de stock en Kardex.',
+      'Generación de PDFs con tablas y gráficos vectoriales generados dinámicamente.'
     ],
     features: [
       'Consultas de inventario y stock en tiempo real por chat',
@@ -136,20 +137,20 @@ const PROJECTS = [
     category: 'fullstack',
     badge: 'Web & Media',
     image: 'assets/images/cinemastellar_preview.jpg',
-    summary: 'Portal multimedia para cartelera cinematografica, seleccion visual de butacas en tiempo real y emision de boletos digitales con codigo QR.',
+    summary: 'Portal multimedia para cartelera cinematográfica, selección visual de butacas en tiempo real y emisión de boletos digitales con código QR.',
     tags: ['HTML5', 'CSS3', 'JavaScript ES6+', 'Docker', 'Nginx'],
     github: 'https://github.com/Mileidys10/CINEMASTELLAR',
-    architecture: 'Single Page Application (SPA) ligera con diseno cinematografico inmersivo, mapa de butacas reactivo en SVG y persistencia en cliente.',
+    architecture: 'Single Page Application (SPA) ligera con diseño cinematográfico inmersivo, mapa de butacas reactivo en SVG y persistencia en cliente.',
     challenges: [
       'Selector de asientos con estados interactivos (Libre, Ocupado, Seleccionado).',
-      'Generacion de boleto digital imprimible con canvas HTML5 y codigo QR.',
-      'Optimizacion de medios y streaming de trailers en ventanas modales.'
+      'Generación de boleto digital imprimible con canvas HTML5 y código QR.',
+      'Optimización de medios y streaming de trailers en ventanas modales.'
     ],
     features: [
-      'Catalogo de peliculas organizado por generos y estrenos',
+      'Catálogo de películas organizado por géneros y estrenos',
       'Mapa interactivo de sala de cine para reserva de butacas',
-      'Carrito de combos y confiteria integrado',
-      'Boleto digital descargable con confirmacion de compra'
+      'Carrito de combos y confitería integrado',
+      'Boleto digital descargable con confirmación de compra'
     ]
   },
   {
@@ -158,20 +159,20 @@ const PROJECTS = [
     category: 'mobile',
     badge: 'PWA & Offline-First',
     image: 'assets/images/minddump_preview.jpg',
-    summary: 'Capturador de pensamientos y notas de voz local-first con PWA, IndexedDB (Dexie.js), sincronizacion a la nube y estetica Quiet Luxury.',
+    summary: 'Capturador de pensamientos y notas de voz local-first con PWA, IndexedDB (Dexie.js), sincronización a la nube y estética Quiet Luxury.',
     tags: ['Angular', 'Ionic', 'IndexedDB', 'PWA', 'TypeScript', 'Firebase Hosting'],
     github: 'https://github.com/Mileidys10/minddump',
-    architecture: 'Arquitectura Local-First con almacenamiento reactivo en IndexedDB mediante Dexie.js, Service Workers para funcionamiento 100% offline y despliegue continuo en Firebase Hosting.',
+    architecture: 'Arquitectura Local-First con almacenamiento reactivo en IndexedDB mediante Dexie.js, Service Workers para funcionamiento sin conexión y despliegue continuo en Firebase Hosting.',
     challenges: [
-      'Garantizar persistencia local sin conexion y sincronizacion no destructiva con resolucion de conflictos.',
-      'Soporte de grabacion de audio y formas de onda fluidas en dispositivos moviles y navegadores de escritorio.',
-      'Evolucion estetica hacia diseno Quiet Luxury sin saturacion de emojis, con tipografia de precision e iconos vectoriales SVG.'
+      'Garantizar persistencia local sin conexión y sincronización no destructiva con resolución de conflictos.',
+      'Soporte de grabación de audio y formas de onda fluidas en dispositivos móviles y navegadores de escritorio.',
+      'Evolución estética hacia diseño Quiet Luxury sin saturación de emojis, con tipografía de precisión e iconos vectoriales SVG.'
     ],
     features: [
-      'Captura rapida de notas de texto y grabaciones de audio',
-      'Persistencia robusta en IndexedDB con cero latencia',
+      'Captura rápida de notas de texto y grabaciones de audio',
+      'Persistencia robusta en IndexedDB con baja latencia',
       'Despliegue activo en Firebase Hosting con soporte PWA instalable',
-      'Estetica minimalista premium en modo oscuro con paleta titanio y ambar'
+      'Estética minimalista en modo oscuro con paleta titanio y ámbar'
     ]
   },
   {
@@ -183,7 +184,7 @@ const PROJECTS = [
     summary: 'Sistema asistencial de valoración clínica y triage asistido por IA multimodal, digitalización de prescripciones manuscritas, extracción estructurada de signos vitales (JSON-LD) y reportes médicos en PDF.',
     tags: ['Python', 'Streamlit', 'Google Gemini', 'Docker', 'ReportLab'],
     github: 'https://github.com/Mileidys10/agente_enfermeria',
-    architecture: 'Pipeline multimodal con extracción estructurada de signos vitales mediante visión computacional y modelos Gemini. Normalizacion semantica a estandares clinicos interoperables JSON-LD y generación transaccional de reportes clínicos en PDF con ReportLab.',
+    architecture: 'Pipeline multimodal con extracción estructurada de signos vitales mediante visión computacional y modelos Gemini. Normalización semántica a estándares clínicos interoperables JSON-LD y generación transaccional de reportes clínicos en PDF con ReportLab.',
     challenges: [
       'Digitalización y OCR contextual de recetas y notas clínicas manuscritas de médicos.',
       'Extracción determinista de constantes vitales (frecuencia, presión, saturación O2) en esquemas JSON-LD.',
@@ -203,6 +204,7 @@ const PROJECTS = [
    ========================================================================== */
 function initProjects() {
   const grid = document.getElementById('projects-grid');
+  if (!grid) return;
   const filterBtns = document.querySelectorAll('.filter-btn');
 
   function render(filter = 'all') {
@@ -227,13 +229,14 @@ function initProjects() {
             ${p.tags.map(t => `<span class="tag-badge">${t}</span>`).join('')}
           </div>
           <div class="project-footer">
-            <button class="btn-case-study" onclick="openCaseStudy('${p.id}')">
+            <button type="button" class="btn-case-study" onclick="openCaseStudy('${p.id}')">
               Ver Caso de Estudio
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
             <div class="project-links">
-              <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="btn-demo"><span>Ver demo</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>` : ''}
+              <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub" aria-label="Ver ${p.title} en GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               </a>
             </div>
           </div>
@@ -283,13 +286,24 @@ window.openCaseStudy = function(projectId) {
     </li>
   `).join('');
 
+  const demoBtn = document.getElementById('modal-demo');
+  if (demoBtn) {
+    if (project.demo) {
+      demoBtn.href = project.demo;
+      demoBtn.hidden = false;
+    } else {
+      demoBtn.href = '#';
+      demoBtn.hidden = true;
+    }
+  }
+
   document.getElementById('modal-github').href = project.github;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 };
 
 window.closeCaseStudy = function() {
-  document.getElementById('case-study-modal').classList.remove('open');
+  document.getElementById('case-study-modal')?.classList.remove('open');
   document.body.style.overflow = '';
 };
 
@@ -309,19 +323,19 @@ function initTerminal() {
   const COMMANDS = {
     help: () => `
 <span class="term-highlight">Comandos disponibles:</span>
-  <span class="term-highlight">bio</span>          Resumen profesional y filosofia tecnica
-  <span class="term-highlight">skills</span>       Inventario de tecnologias y stacks
+  <span class="term-highlight">bio</span>          Resumen profesional y filosofía técnica
+  <span class="term-highlight">skills</span>       Inventario de tecnologías y stacks
   <span class="term-highlight">projects</span>     Lista de proyectos insignia
   <span class="term-highlight">contact</span>      Datos de contacto directo
   <span class="term-highlight">github</span>       Enlace oficial de GitHub
   <span class="term-highlight">clear</span>        Limpiar la pantalla
-  <span class="term-highlight">secret</span>       Filosofia tecnica y easter egg
+  <span class="term-highlight">secret</span>       Filosofía técnica y easter egg
 `,
     bio: () => `
 <span class="term-highlight">Mileidys Agamez Ospino</span> — Ingeniera de Software & Arquitecta Fullstack.
-Especializada en desarrollo movil hibrido de alto rendimiento (Ionic/Angular),
-backends corporativos en Java/Spring Boot y Python/FastAPI, e integracion de
-modelos de IA (Gemini) y Vision Computacional (YOLOv8/MediaPipe).
+Especializada en desarrollo móvil híbrido (Ionic/Angular),
+backends corporativos en Java/Spring Boot y Python/FastAPI, e integración de
+modelos de IA (Gemini) y Visión Computacional (YOLOv8/MediaPipe).
 `,
     skills: () => `
 <span class="term-prompt">[Mobile & Frontend]:</span>  Angular, Ionic, TypeScript, Capacitor, SCSS, HTML5.
@@ -331,9 +345,9 @@ modelos de IA (Gemini) y Vision Computacional (YOLOv8/MediaPipe).
 `,
     projects: () => `
 Proyectos Insignia:
-  1. <span class="term-highlight">TinderApp</span>: App movil swipeable en Ionic/Angular con Supabase.
+  1. <span class="term-highlight">TinderApp</span>: App móvil swipeable en Ionic/Angular con Supabase.
   2. <span class="term-highlight">Aeterna Perfumes</span>: E-commerce Spring Boot + Angular + Docker.
-  3. <span class="term-highlight">DevCards AI</span>: Plataforma EdTech con 284 tarjetas en 10 materias.
+  3. <span class="term-highlight">DevCards AI</span>: Plataforma EdTech con 1.295 tarjetas en 10 materias.
   4. <span class="term-highlight">VideoGame Pose Combat</span>: Lucha en tiempo real con YOLOv8/MediaPipe.
   5. <span class="term-highlight">Telegram ERP Agent</span>: Bot empresarial con IA y reportes PDF.
   6. <span class="term-highlight">CinemaStellar</span>: Portal de cine con selector de butacas SVG.
@@ -347,9 +361,9 @@ Conectemos:
 `,
     github: () => `Abriendo GitHub: <a href="https://github.com/Mileidys10" target="_blank" class="term-highlight">https://github.com/Mileidys10</a>`,
     secret: () => `
-<span class="term-highlight">[FILOSOFIA DE INGENIERIA]:</span>
-"El software de excelencia combina rigor arquitectonico, aceleracion inteligente con IA y obsesion por la calidad."
-100% Suites de pruebas automatizadas &bull; Codigo limpio y tipado &bull; Nivel internacional.
+<span class="term-highlight">[FILOSOFÍA DE INGENIERÍA]:</span>
+"El software de excelencia combina rigor arquitectónico, aceleración inteligente con IA y cuidado por la calidad."
+Pruebas automatizadas &bull; Código limpio y tipado &bull; Enfoque en calidad.
 `, 
     clear: () => { history.innerHTML = ''; return null; }
   };
@@ -516,6 +530,13 @@ function initContactForm() {
       return;
     }
 
+    const consent = document.getElementById('contact-consent');
+    if (consent && !consent.checked) {
+      showToast('Debes aceptar el uso de tus datos para responder este mensaje.', 'error');
+      consent.focus();
+      return;
+    }
+
     // Indicador visual de envío
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -619,25 +640,45 @@ function initNavigation() {
 }
 
 /* ==========================================================================
-   12. Mobile Menu (simple toggle)
+   12. Mobile Menu (clase .is-open + cierre automático)
    ========================================================================== */
 function initMobileMenu() {
   const btn = document.getElementById('mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
+  const siteNav = document.getElementById('site-nav');
   if (!btn || !navLinks) return;
-  btn.addEventListener('click', () => {
-    const isOpen = navLinks.style.display === 'flex';
-    navLinks.style.display = isOpen ? 'none' : 'flex';
-    navLinks.style.flexDirection = 'column';
-    navLinks.style.position = 'absolute';
-    navLinks.style.top = '66px';
-    navLinks.style.left = '0';
-    navLinks.style.right = '0';
-    navLinks.style.background = 'var(--bg-glass)';
-    navLinks.style.backdropFilter = 'blur(20px)';
-    navLinks.style.borderBottom = '1px solid var(--border-subtle)';
-    navLinks.style.padding = '16px 32px 20px';
-    navLinks.style.gap = '8px';
-    navLinks.style.zIndex = '99';
+
+  function setMenuOpen(open) {
+    navLinks.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navLinks.classList.contains('is-open');
+    setMenuOpen(!isOpen);
+  });
+
+  navLinks.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navLinks.classList.contains('is-open') && siteNav && !siteNav.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820 && navLinks.classList.contains('is-open')) {
+      setMenuOpen(false);
+    }
   });
 }
