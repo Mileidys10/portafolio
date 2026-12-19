@@ -1049,6 +1049,35 @@ code {
   }
 }
 
+/* Áreas táctiles de al menos 44 px en pantallas táctiles (estándar de la fábrica) */
+@media (max-width: 767px), (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-copy,
+  .btn-github,
+  .icon-btn,
+  .theme-toggle-btn,
+  .mobile-menu-btn {
+    min-height: 44px;
+  }
+  .btn-github,
+  .icon-btn,
+  .theme-toggle-btn,
+  .mobile-menu-btn {
+    min-width: 44px;
+  }
+  .form-checkbox {
+    width: 22px;
+    height: 22px;
+    margin-top: 0;
+  }
+  .footer-privacy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
