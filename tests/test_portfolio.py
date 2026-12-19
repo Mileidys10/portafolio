@@ -1,126 +1,219 @@
 """
-test_portfolio.py - Suite de Pruebas Automatizadas para el Portafolio
-Suite de Pruebas Automatizadas
-Portafolio Profesional - Mileidys10
+test_portfolio.py - Suite de pruebas automatizadas del portafolio de Mileidys Agamez Ospino
 """
 
-import os
-import sys
-import time
-import threading
-import urllib.request
 import http.server
+import os
+import re
 import socketserver
+import sys
+import threading
+import time
 import unittest
+import urllib.request
 
-sys.stdout.reconfigure(encoding='utf-8')
+sys.stdout.reconfigure(encoding="utf-8")
 
 PORTFOLIO_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
+EXPECTED_PROJECTS = {
+    "agente-tutor": {
+        "demo": "https://agente-tutor-persistente.onrender.com/",
+        "github": "https://github.com/Mileidys10/agente-tutor-persistente",
+        "image": "tutor.jpg",
+    },
+    "devcards-ai": {
+        "demo": "https://mileidys10.github.io/devcards_ai/",
+        "github": "https://github.com/Mileidys10/devcards_ai",
+        "image": "devcards.jpg",
+    },
+    "minddump": {
+        "demo": "https://minddump-app-agamez.web.app",
+        "github": "https://github.com/Mileidys10/minddump",
+        "image": "minddump.jpg",
+    },
+    "cinemastellar": {
+        "demo": "https://mileidys10.github.io/CINEMASTELLAR/",
+        "github": "https://github.com/Mileidys10/CINEMASTELLAR",
+        "image": "cinemastellar.jpg",
+    },
+}
+
+REMOVED_TERMS = [
+    "videogame pose",
+    "videogame_pose",
+    "telegram erp",
+    "telegram_erp",
+    "tinderapp",
+    "tinder-app",
+    "aeterna",
+    "tienda-de-perfumes",
+    "perfume_store",
+    "agente de enfermería",
+    "agente de enfermeria",
+    "agente clínico",
+    "agente clinico",
+    "agente_enfermeria",
+    "agente-enfermeria",
+    "yolov8",
+    "mediapipe",
+]
+
+REMOVED_IMAGES = [
+    "mileidys_profile.jpg",
+    "agente_enfermeria_preview.jpg",
+    "perfume_store_preview.jpg",
+    "telegram_erp_preview.jpg",
+    "tinder_app_preview.jpg",
+    "videogame_pose_preview.jpg",
+    "cinemastellar_preview.jpg",
+    "devcards_ai_preview.jpg",
+    "minddump_preview.jpg",
+]
+
+
+def _read(rel_path):
+    with open(os.path.join(PORTFOLIO_DIR, rel_path), "r", encoding="utf-8") as f:
+        return f.read()
+
+
 class TestPortfolioIntegrity(unittest.TestCase):
 
-    def test_01_html_structure(self):
-        html_path = os.path.join(PORTFOLIO_DIR, "index.html")
-        self.assertTrue(os.path.exists(html_path), "index.html no existe")
-        
-        with open(html_path, "r", encoding="utf-8") as f:
-            content = f.read()
+    def test_01_html_structure_and_cleanup(self):
+        content = _read("index.html")
 
-        # Validaciones de estructura y SEO
-        self.assertIn("<!DOCTYPE html>", content, "Falta DOCTYPE")
-        self.assertIn("<html lang=\"es\"", content, "Falta atributo lang")
-        self.assertIn("<title>Mileidys Agamez Ospino", content, "Falta título descriptivo")
-        self.assertIn("meta name=\"viewport\"", content, "Falta viewport responsivo")
-        self.assertIn("meta name=\"description\"", content, "Falta meta description")
-        
-        # Secciones requeridas
-        required_sections = ["id=\"hero\"", "id=\"projects\"", "id=\"skills\"", "id=\"terminal\"", "id=\"milestones\"", "id=\"contact\""]
-        for sec in required_sections:
+        self.assertIn("<!DOCTYPE html>", content)
+        self.assertIn('<html lang="es"', content)
+        self.assertIn("<title>Mileidys Agamez Ospino", content)
+        self.assertIn('name="viewport"', content)
+        self.assertIn('name="description"', content)
+        self.assertIn('property="og:image" content="assets/images/tutor.jpg"', content)
+        self.assertNotIn("mileidys_profile.jpg", content)
+
+        for sec in ['id="hero"', 'id="projects"', 'id="skills"', 'id="contact"']:
             self.assertIn(sec, content, f"Falta sección obligatoria: {sec}")
 
-        # Consentimiento, privacidad y cifra verificada de DevCards
-        self.assertIn('id="contact-consent"', content, "Falta casilla de consentimiento")
-        self.assertIn('privacy.html', content, "Falta enlace a privacy.html")
-        self.assertIn('1.295', content, "Falta cifra real de DevCards (1.295)")
+        self.assertIn('id="contact-consent"', content)
+        self.assertIn("privacy.html", content)
+        self.assertIn("Desarrolladora de software", content)
 
-        # Elementos eliminados por auditoría
-        removed = ["100% Testing", "100% Tests Pass", "0 vulnerabilidades", "284+", "skill-bar-track", "hero-stat-chips", "📱", "⚙️", "🧠"]
-        for item in removed:
+        removed_html = [
+            "ambient-canvas",
+            "ambient-glow",
+            'id="terminal"',
+            'id="milestones"',
+            "case-study-modal",
+            "project-filters",
+            "hero-metrics",
+            "hero-code-card",
+            "float-badge",
+            "100% Testing",
+            "0 vulnerabilidades",
+            "284+",
+            "skill-bar-track",
+            "liderazgo técnico",
+            "📱",
+            "⚙️",
+            "🧠",
+            "🚀",
+            "🌟",
+            "💻",
+        ]
+        for item in removed_html:
             self.assertNotIn(item, content, f"No debe aparecer en index.html: {item}")
 
     def test_02_css_design_system(self):
-        css_path = os.path.join(PORTFOLIO_DIR, "css", "style.css")
-        vars_path = os.path.join(PORTFOLIO_DIR, "css", "variables.css")
-        self.assertTrue(os.path.exists(css_path), "style.css no existe")
-        
-        with open(css_path, "r", encoding="utf-8") as f:
-            content = f.read()
-            
-        if os.path.exists(vars_path):
-            with open(vars_path, "r", encoding="utf-8") as vf:
-                content += "\n" + vf.read()
+        css = _read(os.path.join("css", "style.css"))
+        vars_css = _read(os.path.join("css", "variables.css"))
+        combined = vars_css + "\n" + css
 
-        self.assertIn(":root", content, "Faltan tokens de diseño en :root")
-        self.assertIn("--bg-primary", content, "Falta variable --bg-primary")
-        self.assertIn("--gradient-brand", content, "Falta gradiente de marca")
-        self.assertIn("[data-theme=\"light\"]", content, "Falta soporte para tema claro")
-        self.assertIn("@media", content, "Faltan media queries responsivas")
-        self.assertIn(".term-badge", content, "Faltan estilos para .term-badge")
+        self.assertIn(":root", combined)
+        self.assertIn('[data-theme="light"]', combined)
+        self.assertIn('[data-theme="dark"]', combined)
+        self.assertIn("--font-display", combined)
+        self.assertIn("--font-body", combined)
+        self.assertIn("--accent", combined)
+        self.assertIn("@media", combined)
+        self.assertIn("prefers-reduced-motion", combined)
+        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr))", css)
 
-    def test_03_js_logic_and_projects(self):
-        js_path = os.path.join(PORTFOLIO_DIR, "js", "app.js")
-        self.assertTrue(os.path.exists(js_path), "app.js no existe")
-        
-        with open(js_path, "r", encoding="utf-8") as f:
-            content = f.read()
-
-        # Proyectos requeridos
-        self.assertIn("tinder-app", content, "Falta proyecto TinderApp")
-        self.assertIn("perfume-store", content, "Falta proyecto Aeterna Perfumes")
-        self.assertIn("devcards-ai", content, "Falta proyecto DevCards AI")
-        self.assertIn("videogame-pose", content, "Falta proyecto VideoGame Pose")
-        self.assertIn("telegram-erp", content, "Falta proyecto Telegram ERP")
-        self.assertIn("cinemastellar", content, "Falta proyecto CinemaStellar")
-        self.assertIn("minddump", content, "Falta proyecto MindDump")
-        self.assertIn("agente-enfermeria", content, "Falta proyecto Agente Enfermeria")
-
-        # Solo DevCards debe llevar demo en vivo y cifra real 1.295
-        self.assertIn("https://mileidys10.github.io/devcards_ai/", content, "Falta demo de DevCards")
-        self.assertEqual(content.count("demo:"), 1, "Solo DevCards debe tener campo demo")
-        self.assertIn("1.295", content, "Falta cifra 1.295 en DevCards")
-        self.assertNotIn("284", content, "No debe quedar la cifra desactualizada 284")
-
-        # Comandos de terminal
-        self.assertIn("help:", content, "Falta comando help en CLI")
-        self.assertIn("bio:", content, "Falta comando bio en CLI")
-        self.assertIn("skills:", content, "Falta comando skills en CLI")
-
-    def test_04_image_assets_exist(self):
-        images_dir = os.path.join(PORTFOLIO_DIR, "assets", "images")
-        self.assertTrue(os.path.exists(images_dir), "Directorio de imágenes no existe")
-
-        expected_images = [
-            "tinder_app_preview.jpg",
-            "perfume_store_preview.jpg",
-            "devcards_ai_preview.jpg",
-            "videogame_pose_preview.jpg",
-            "telegram_erp_preview.jpg",
-            "cinemastellar_preview.jpg",
-            "minddump_preview.jpg",
-            "agente_enfermeria_preview.jpg"
+        forbidden_css = [
+            "backdrop-filter",
+            "linear-gradient",
+            "radial-gradient",
+            "#ambient-canvas",
+            ".ambient-glow",
+            ".hero-code-card",
+            ".float-badge",
+            ".filter-btn",
+            ".modal-overlay",
+            ".timeline-wrapper",
+            ".terminal-full-wrapper",
+            "@keyframes pulse-dot",
         ]
+        for item in forbidden_css:
+            self.assertNotIn(item, combined, f"CSS sin uso o no permitido encontrado: {item}")
 
-        for img in expected_images:
-            img_path = os.path.join(images_dir, img)
-            self.assertTrue(os.path.exists(img_path), f"Imagen no encontrada: {img}")
+    def test_03_exactly_four_projects_with_demo_and_code(self):
+        content = _read(os.path.join("js", "app.js"))
+
+        # Contar entradas de proyectos por sus campos obligatorios
+        ids = re.findall(r"id:\s*'([^']+)'", content)
+        demos = re.findall(r"demo:\s*'([^']+)'", content)
+        githubs = re.findall(r"github:\s*'([^']+)'", content)
+
+        self.assertEqual(len(ids), 4, f"Deben existir exactamente 4 proyectos, encontrados: {ids}")
+        self.assertEqual(set(ids), set(EXPECTED_PROJECTS.keys()))
+        self.assertEqual(len(demos), 4, "Cada proyecto debe tener exactamente un enlace demo")
+        self.assertEqual(len(githubs), 4, "Cada proyecto debe tener exactamente un enlace github")
+
+        for proj_id, meta in EXPECTED_PROJECTS.items():
+            self.assertIn(meta["demo"], demos, f"Falta demo de {proj_id}: {meta['demo']}")
+            self.assertIn(meta["github"], githubs, f"Falta repo de {proj_id}: {meta['github']}")
+            self.assertIn(f"assets/images/{meta['image']}", content, f"Falta imagen de {proj_id}")
+
+        self.assertIn("1.295", content)
+        self.assertIn("SM-2", content)
+        self.assertIn("PostgreSQL", content)
+        self.assertIn("MCP", content)
+        self.assertIn("Dexie", content)
+
+        for unused_js in ["initAmbientCanvas", "initAmbientGlow", "initTerminal", "openCaseStudy", "closeCaseStudy"]:
+            self.assertNotIn(unused_js, content, f"JS sin uso encontrado: {unused_js}")
+
+    def test_04_no_removed_projects_anywhere(self):
+        for rel in ["index.html", os.path.join("js", "app.js"), "README.md"]:
+            lowered = _read(rel).lower()
+            for term in REMOVED_TERMS:
+                self.assertNotIn(term, lowered, f"Término eliminado '{term}' encontrado en {rel}")
+
+    def test_05_image_assets_exist_and_old_deleted(self):
+        images_dir = os.path.join(PORTFOLIO_DIR, "assets", "images")
+        self.assertTrue(os.path.exists(images_dir))
+
+        for meta in EXPECTED_PROJECTS.values():
+            img_path = os.path.join(images_dir, meta["image"])
+            self.assertTrue(os.path.exists(img_path), f"Imagen faltante: {meta['image']}")
             size = os.path.getsize(img_path)
-            self.assertGreater(size, 10000, f"Imagen {img} demasiado pequeña ({size} bytes)")
+            self.assertGreater(size, 10000, f"Imagen {meta['image']} demasiado pequeña ({size} bytes)")
+            self.assertLess(size, 256000, f"Imagen {meta['image']} supera 250 KB ({size} bytes)")
 
-    def test_05_http_server_and_asset_serving(self):
-        # Levantar servidor estático temporal en puerto dinámico
+        for old_img in REMOVED_IMAGES:
+            self.assertFalse(
+                os.path.exists(os.path.join(images_dir, old_img)),
+                f"Imagen antigua debe eliminarse: {old_img}",
+            )
+
+    def test_06_readme_lists_four_projects(self):
+        readme = _read("README.md")
+        for meta in EXPECTED_PROJECTS.values():
+            self.assertIn(meta["demo"], readme)
+            self.assertIn(meta["github"], readme)
+
+    def test_07_http_server_and_asset_serving(self):
         test_port = 8899
         handler = lambda *args: http.server.SimpleHTTPRequestHandler(*args, directory=PORTFOLIO_DIR)
-        
+
         server = None
         for p in range(8890, 8920):
             try:
@@ -131,44 +224,36 @@ class TestPortfolioIntegrity(unittest.TestCase):
                 continue
 
         self.assertIsNotNone(server, "No se pudo enlazar el servidor de pruebas")
-        
-        thread = threading.Thread(target=server.serve_forever)
-        thread.daemon = True
+
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
-        time.sleep(0.3)
+        time.sleep(0.2)
 
         try:
             base_url = f"http://127.0.0.1:{test_port}"
             endpoints = [
                 "/index.html",
                 "/privacy.html",
+                "/css/variables.css",
                 "/css/style.css",
                 "/js/app.js",
-                "/assets/images/tinder_app_preview.jpg",
-                "/assets/images/perfume_store_preview.jpg",
-                "/assets/images/devcards_ai_preview.jpg"
+                "/assets/images/tutor.jpg",
+                "/assets/images/devcards.jpg",
+                "/assets/images/minddump.jpg",
+                "/assets/images/cinemastellar.jpg",
             ]
-
             for ep in endpoints:
-                url = base_url + ep
-                req = urllib.request.Request(url, headers={"User-Agent": "PortfolioTester/1.0"})
+                req = urllib.request.Request(base_url + ep, headers={"User-Agent": "PortfolioTester/1.0"})
                 with urllib.request.urlopen(req, timeout=3) as resp:
-                    self.assertEqual(resp.status, 200, f"Error cargando {ep}: status {resp.status}")
-                    content = resp.read()
-                    self.assertGreater(len(content), 0, f"Contenido vacío en {ep}")
+                    self.assertEqual(resp.status, 200, f"Error cargando {ep}: {resp.status}")
+                    self.assertGreater(len(resp.read()), 0, f"Contenido vacío en {ep}")
         finally:
             server.shutdown()
             server.server_close()
 
-    def test_06_privacy_page_and_consent(self):
-        privacy_path = os.path.join(PORTFOLIO_DIR, "privacy.html")
-        index_path = os.path.join(PORTFOLIO_DIR, "index.html")
-        self.assertTrue(os.path.exists(privacy_path), "privacy.html no existe")
-
-        with open(privacy_path, "r", encoding="utf-8") as f:
-            privacy_html = f.read()
-        with open(index_path, "r", encoding="utf-8") as f:
-            index_html = f.read()
+    def test_08_privacy_page_and_consent(self):
+        privacy_html = _read("privacy.html")
+        index_html = _read("index.html")
 
         for expected in [
             "Política de Privacidad",
@@ -178,15 +263,14 @@ class TestPortfolioIntegrity(unittest.TestCase):
             "FormSubmit",
             "https://formsubmit.co/privacy.pdf",
             "agamezmileidys@gmail.com",
-            "index.html"
+            "index.html",
         ]:
             self.assertIn(expected, privacy_html, f"Falta en privacy.html: {expected}")
 
-        self.assertIn('id="contact-consent"', index_html, "Falta checkbox de consentimiento")
-        self.assertIn('required', index_html[index_html.index('id="contact-consent"'):index_html.index('id="contact-consent"') + 120],
-                      "El checkbox de consentimiento debe ser obligatorio")
-        self.assertIn("Acepto que mis datos se usen solo para responder este mensaje", index_html,
-                      "Falta texto exacto de consentimiento")
+        idx = index_html.index('id="contact-consent"')
+        self.assertIn("required", index_html[idx : idx + 120])
+        self.assertIn("Acepto que mis datos se usen solo para responder este mensaje", index_html)
+
 
 if __name__ == "__main__":
     unittest.main()

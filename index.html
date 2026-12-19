@@ -3,52 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mileidys Agamez Ospino | Software Engineer & Fullstack Architect</title>
-  <meta name="description" content="Portafolio de Mileidys Agamez Ospino. Especialista en aplicaciones móviles híbridas (Ionic/Angular), backends empresariales (Spring Boot/Java) e Inteligencia Artificial aplicada." />
-  <meta name="keywords" content="Mileidys Agamez, Software Engineer, Fullstack, Angular, Ionic, Spring Boot, Java, Python, FastAPI, YOLOv8, Computer Vision" />
+  <title>Mileidys Agamez Ospino | Desarrolladora de software</title>
+  <meta name="description" content="Portafolio de Mileidys Agamez Ospino, desarrolladora de software Full Stack e IA aplicada. Proyectos desplegados en vivo con Python, FastAPI, Angular, JavaScript, PostgreSQL y Google Gemini." />
+  <meta name="keywords" content="Mileidys Agamez Ospino, Desarrolladora de software, Full Stack, Python, FastAPI, Angular, TypeScript, JavaScript, PostgreSQL, Google Gemini, MCP" />
   <meta name="author" content="Mileidys Agamez Ospino" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mileidys Agamez Ospino | Software Engineer Portfolio" />
-  <meta property="og:description" content="Desarrollo móvil híbrido, microservicios empresariales y soluciones de IA aplicada." />
-  <meta property="og:image" content="assets/images/mileidys_profile.jpg" />
+  <meta property="og:title" content="Mileidys Agamez Ospino | Desarrolladora de software" />
+  <meta property="og:description" content="Portafolio con cuatro proyectos en vivo: Agente Tutor Persistente, DevCards AI, MindDump y CinemaStellar." />
+  <meta property="og:image" content="assets/images/tutor.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- Ambient Background -->
-  <canvas id="ambient-canvas"></canvas>
-  <div class="ambient-glow"></div>
-
-  <!-- Navigation -->
+  <!-- Navegación -->
   <header class="site-nav" id="site-nav">
     <div class="container nav-container">
       <a href="#hero" class="nav-brand">
-        <div class="brand-avatar brand-avatar--initials">
+        <div class="brand-avatar" aria-hidden="true">
           <span>MA</span>
         </div>
         <div class="brand-info">
           <span class="brand-name">Mileidys Agamez</span>
-          <span class="brand-status">
-            <span class="status-dot"></span>
-            Disponible para proyectos
-          </span>
+          <span class="brand-status">Disponible para proyectos</span>
         </div>
       </a>
 
       <ul class="nav-links" id="nav-links">
         <li><a href="#projects" class="nav-link">Proyectos</a></li>
         <li><a href="#skills" class="nav-link">Habilidades</a></li>
-        <li><a href="#terminal" class="nav-link">Terminal</a></li>
-        <li><a href="#milestones" class="nav-link">Trayectoria</a></li>
         <li><a href="#contact" class="nav-link">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" title="Cambiar tema" aria-label="Cambiar tema">
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" title="Cambiar tema" aria-label="Cambiar tema">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
         <a href="https://github.com/Mileidys10" target="_blank" rel="noopener noreferrer" class="btn-github" aria-label="Perfil de GitHub">
@@ -64,277 +55,112 @@
 
   <main>
 
-    <!-- Hero Section -->
+    <!-- Inicio -->
     <section id="hero" class="hero-section">
       <div class="container">
-        <div class="hero-grid">
-          <!-- Text Col -->
-          <div class="hero-text-col">
-            <div class="hero-eyebrow">
-              <span class="eyebrow-dot">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </span>
-              Software Engineer &amp; Fullstack Architect
-            </div>
-            <h1 class="hero-title">
-              Construyo software <em>escalable,</em><br />
-              inteligente <span class="gradient-text">&amp; hermoso.</span>
-            </h1>
-            <p class="hero-subtitle">
-              Ingeniera apasionada por la arquitectura limpia, aplicaciones móviles híbridas (Ionic/Angular/Capacitor), microservicios empresariales (Java/Spring Boot) e Inteligencia Artificial aplicada con YOLOv8 y Gemini.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#projects" class="btn-primary">
-                <span>Ver Proyectos</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <a href="#contact" class="btn-secondary">
-                <span>Hablemos</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </a>
-            </div>
-            <div class="hero-metrics">
-              <div class="metric-item">
-                <span class="metric-val">8</span>
-                <span class="metric-label">Proyectos publicados</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-val">5</span>
-                <span class="metric-label">Stacks técnicos</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-val">1.295</span>
-                <span class="metric-label">Tarjetas en DevCards</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Visual Col — Terminal + Stack Pills -->
-          <div class="hero-visual">
-            <div class="hero-stack-pills">
-              <div class="float-badge">
-                <span class="badge-dot"></span> Angular &amp; Ionic
-              </div>
-              <div class="float-badge">
-                <span class="badge-dot amber"></span> Spring Boot 3
-              </div>
-            </div>
-
-            <!-- Terminal card -->
-            <div class="hero-code-card">
-              <div class="terminal-header">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-                <span class="terminal-title">mileidys-profile.sh</span>
-              </div>
-              <div class="terminal-body">
-                <div class="term-line">
-                  <span class="term-prompt">$</span> <span class="term-cmd">whoami</span>
-                </div>
-                <div class="term-output" style="margin:6px 0 14px">
-                  <span class="term-highlight">Mileidys Agamez Ospino</span> — Software Engineer
-                </div>
-                <div class="term-line">
-                  <span class="term-prompt">$</span> <span class="term-cmd">cat stack.json</span>
-                </div>
-                <div class="term-badge-stack">
-                  <span class="term-badge">Mobile: Ionic / Angular / Capacitor</span>
-                  <span class="term-badge">Backend: Spring Boot 3 + Java 17</span>
-                  <span class="term-badge">Python: FastAPI / AI Agents</span>
-                  <span class="term-badge">Vision: YOLOv8 / MediaPipe</span>
-                  <span class="term-badge">Cloud: Docker / Supabase</span>
-                </div>
-                <div class="term-line" style="margin-top:14px">
-                  <span class="term-prompt">$</span> <span class="term-cmd">git status</span>
-                </div>
-                <div class="term-output" style="margin-top:6px">
-                  On branch <span class="term-highlight">main</span> — working tree clean.
-                </div>
-              </div>
-            </div>
+        <div class="hero-inner">
+          <p class="hero-role">Desarrolladora de software &middot; Full Stack e IA aplicada</p>
+          <h1 class="hero-title">Mileidys Agamez Ospino</h1>
+          <p class="hero-subtitle">
+            Desarrollo aplicaciones web completas, APIs en Python con FastAPI, interfaces en Angular y JavaScript, e integraciones de inteligencia artificial con Google Gemini. Todos los proyectos de este portafolio están desplegados en la nube y pueden probarse en vivo.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-primary">Ver proyectos</a>
+            <a href="#contact" class="btn-secondary">Contactar</a>
+            <a href="https://github.com/Mileidys10" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Proyectos -->
     <section id="projects" class="section">
       <div class="container">
         <header class="section-header">
-          <span class="section-tag">Portafolio Destacado</span>
-          <h2 class="section-title">Proyectos de Alto Impacto</h2>
+          <span class="section-tag">Proyectos</span>
+          <h2 class="section-title">Trabajo en vivo</h2>
           <p class="section-desc">
-            Sistemas completos con rigor técnico, arquitectura modular, pruebas automatizadas y alto estándar visual.
+            Cuatro aplicaciones publicadas con su código fuente en GitHub y su demostración accesible desde el navegador.
           </p>
         </header>
 
-        <div class="project-filters">
-          <button class="filter-btn active" data-filter="all">Todos (8)</button>
-          <button class="filter-btn" data-filter="mobile">Móvil e Híbrido</button>
-          <button class="filter-btn" data-filter="fullstack">Fullstack Empresarial</button>
-          <button class="filter-btn" data-filter="ai">IA &amp; Computer Vision</button>
-          <button class="filter-btn" data-filter="backend">Backend y Automatización</button>
-        </div>
-
         <div id="projects-grid" class="projects-grid">
-          <!-- Rendered dynamically from app.js -->
+          <!-- Renderizado desde js/app.js -->
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Habilidades -->
     <section id="skills" class="section">
       <div class="container">
         <header class="section-header">
-          <span class="section-tag">Ecosistema Tecnológico</span>
-          <h2 class="section-title">Habilidades y Dominio Técnico</h2>
+          <span class="section-tag">Habilidades</span>
+          <h2 class="section-title">Tecnologías utilizadas</h2>
           <p class="section-desc">
-            Herramientas, frameworks y metodologías aplicadas en el ciclo completo de vida del software.
+            Herramientas y plataformas presentes en los cuatro proyectos de este portafolio.
           </p>
         </header>
 
         <div class="skills-container">
-          <!-- Card 1: Mobile & Frontend -->
           <div class="skill-card">
             <div class="skill-icon-header">
               <div class="skill-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
-              <h3 class="skill-category-title">Mobile &amp; Frontend</h3>
+              <h3 class="skill-category-title">Frontend y Web</h3>
             </div>
             <ul class="skill-list">
-              <li class="skill-item">Angular 17+ &amp; TypeScript</li>
-              <li class="skill-item">Ionic Framework &amp; Capacitor</li>
-              <li class="skill-item">HTML5 Semántico &amp; CSS3 / SCSS</li>
-              <li class="skill-item">PWA &amp; IndexedDB (Dexie)</li>
+              <li class="skill-item">HTML5 semántico y CSS3</li>
+              <li class="skill-item">JavaScript (ES6+) y TypeScript</li>
+              <li class="skill-item">Angular 20</li>
+              <li class="skill-item">PWA, IndexedDB (Dexie.js) y LocalStorage</li>
             </ul>
           </div>
 
-          <!-- Card 2: Backend & Cloud -->
           <div class="skill-card">
             <div class="skill-icon-header">
               <div class="skill-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
               </div>
-              <h3 class="skill-category-title">Backend &amp; Cloud</h3>
+              <h3 class="skill-category-title">Backend y Datos</h3>
             </div>
             <ul class="skill-list">
-              <li class="skill-item">Java 17/21 &amp; Spring Boot 3</li>
-              <li class="skill-item">Python 3.12 &amp; FastAPI</li>
-              <li class="skill-item">PostgreSQL &amp; SQLAlchemy / JPA</li>
-              <li class="skill-item">Docker &amp; Docker Compose</li>
+              <li class="skill-item">Python 3.12 y FastAPI</li>
+              <li class="skill-item">Pydantic y SQLAlchemy</li>
+              <li class="skill-item">PostgreSQL y SQLite</li>
+              <li class="skill-item">APIs REST y pruebas automatizadas</li>
             </ul>
           </div>
 
-          <!-- Card 3: AI & Vision -->
           <div class="skill-card">
             <div class="skill-icon-header">
               <div class="skill-icon-box" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
               </div>
-              <h3 class="skill-category-title">IA &amp; Computer Vision</h3>
+              <h3 class="skill-category-title">IA y Despliegue</h3>
             </div>
             <ul class="skill-list">
-              <li class="skill-item">YOLOv8 &amp; MediaPipe</li>
-              <li class="skill-item">Google Gemini API &amp; GenAI</li>
-              <li class="skill-item">Pygame-CE &amp; OpenCV</li>
-              <li class="skill-item">Arquitectura Limpia &amp; QA</li>
+              <li class="skill-item">Google Gemini API</li>
+              <li class="skill-item">Model Context Protocol (MCP)</li>
+              <li class="skill-item">Docker, Docker Compose y Nginx</li>
+              <li class="skill-item">Render, Firebase Hosting y GitHub Pages</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Terminal Section -->
-    <section id="terminal" class="section">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-tag">Consola Interactiva</span>
-          <h2 class="section-title">Mileidys CLI &mdash; Terminal en Vivo</h2>
-          <p class="section-desc">
-            Interactúa con la consola virtual. Escribe <code style="color:var(--accent-sage-light);background:var(--accent-sage-muted);padding:2px 7px;border-radius:5px;font-size:.85em">help</code> para empezar.
-          </p>
-        </header>
-
-        <div class="terminal-full-wrapper">
-          <div class="terminal-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="terminal-title">mileidys@engineering-node:~ (bash)</span>
-          </div>
-          <div class="terminal-full-screen">
-            <div class="term-welcome">
-              Bienvenida/o a la terminal de <strong>Mileidys Agamez</strong>.<br />
-              Escribe <span class="term-highlight">help</span> para ver comandos disponibles.
-            </div>
-            <div id="cli-history" class="term-history"></div>
-            <div class="term-input-row">
-              <span class="term-prompt">mileidys@eng:~$</span>
-              <input type="text" id="cli-input" class="cli-input" placeholder="Escribe 'help', 'bio', 'skills', 'projects'..." autocomplete="off" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Milestones / Timeline -->
-    <section id="milestones" class="section">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-tag">Hitos de Ingeniería</span>
-          <h2 class="section-title">Trayectoria &amp; Experiencia</h2>
-          <p class="section-desc">
-            Evolución formativa y técnica en la construcción de sistemas robustos.
-          </p>
-        </header>
-
-        <div class="timeline-wrapper">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2026 &mdash; Presente</span>
-              <h3 class="timeline-title">Ingeniería de Software Aumentada con IA &amp; Arquitectura Cloud</h3>
-              <p class="timeline-desc">
-                Liderazgo técnico en desarrollo ágil fullstack potenciado por herramientas avanzadas de Inteligencia Artificial (Google Gemini, visión computacional y automatización), arquitectura limpia, suites de pruebas y despliegue continuo.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2025 &mdash; 2026</span>
-              <h3 class="timeline-title">Soluciones Móviles Híbridas &amp; E-Commerce</h3>
-              <p class="timeline-desc">
-                Creación de <strong>TinderApp</strong> sobre Ionic/Angular/Supabase con animaciones de swipe a 60 FPS y desarrollo de la plataforma e-commerce <strong>Aeterna Perfumes</strong> con Spring Boot 3, Spring Security 6 y Docker.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2024 &mdash; 2025</span>
-              <h3 class="timeline-title">Fundamentos Avanzados de Ingeniería &amp; Clean Code</h3>
-              <p class="timeline-desc">
-                Dominio de estructuras de datos, programación orientada a objetos en Java, algoritmos de concurrencia de sockets TCP/UDP, patrones de diseño GoF y principios SOLID.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
+    <!-- Contacto -->
     <section id="contact" class="section">
       <div class="container">
         <header class="section-header">
-          <span class="section-tag">Conectemos</span>
-          <h2 class="section-title">Hablemos de Tu Próximo Proyecto</h2>
+          <span class="section-tag">Contacto</span>
+          <h2 class="section-title">Conversemos</h2>
           <p class="section-desc">
-            ¿Tienes una vacante de ingeniería, un proyecto retador o buscas colaborar? Envíame un mensaje y te responderé con rapidez.
+            ¿Tienes una vacante, un proyecto o una propuesta de colaboración? Escríbeme por cualquiera de estos canales.
           </p>
         </header>
 
@@ -345,11 +171,11 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
               <div class="contact-detail">
-                <span class="contact-label">Correo Electrónico</span>
+                <span class="contact-label">Correo electrónico</span>
                 <span class="contact-val">agamezmileidys@gmail.com</span>
               </div>
               <div class="contact-actions">
-                <button type="button" class="btn-copy" onclick="copyToClipboard('agamezmileidys@gmail.com','Correo')">Copiar</button>
+                <button type="button" class="btn-copy" onclick="copyToClipboard('agamezmileidys@gmail.com', 'Correo')">Copiar</button>
                 <a href="mailto:agamezmileidys@gmail.com" class="btn-copy">Escribir</a>
               </div>
             </div>
@@ -359,7 +185,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
               <div class="contact-detail">
-                <span class="contact-label">WhatsApp Directo</span>
+                <span class="contact-label">WhatsApp</span>
                 <span class="contact-val">(+57) 302 419 5798</span>
               </div>
               <div class="contact-actions">
@@ -372,7 +198,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               </div>
               <div class="contact-detail">
-                <span class="contact-label">GitHub Oficial</span>
+                <span class="contact-label">GitHub</span>
                 <span class="contact-val">github.com/Mileidys10</span>
               </div>
               <div class="contact-actions">
@@ -385,29 +211,28 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
               <div class="contact-detail">
-                <span class="contact-label">Ubicación / Modalidad</span>
-                <span class="contact-val">Remoto / Global (GMT-5 / EST)</span>
+                <span class="contact-label">Ubicación</span>
+                <span class="contact-val">Remoto &middot; Colombia (GMT-5)</span>
               </div>
             </div>
           </div>
 
-          <!-- Form -->
           <form id="contact-form" class="contact-form" action="https://formsubmit.co/agamezmileidys@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="Nuevo mensaje desde tu Portafolio Web - Mileidys" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="table" />
-            
+
             <div class="form-group">
-              <label for="contact-name">Tu Nombre</label>
+              <label for="contact-name">Tu nombre</label>
               <input type="text" id="contact-name" name="name" class="form-input" placeholder="Ej. Carlos Martínez" required />
             </div>
             <div class="form-group">
-              <label for="contact-email">Tu Correo</label>
+              <label for="contact-email">Tu correo</label>
               <input type="email" id="contact-email" name="email" class="form-input" placeholder="Ej. carlos@empresa.com" required />
             </div>
             <div class="form-group">
-              <label for="contact-msg">Mensaje / Propuesta</label>
-              <textarea id="contact-msg" name="message" class="form-textarea" placeholder="Cuéntame sobre el rol, proyecto o tecnología..." required></textarea>
+              <label for="contact-msg">Mensaje</label>
+              <textarea id="contact-msg" name="message" class="form-textarea" placeholder="Cuéntame sobre el rol, proyecto o colaboración..." required></textarea>
             </div>
             <div class="form-consent">
               <input type="checkbox" id="contact-consent" name="consent" class="form-checkbox" required />
@@ -416,9 +241,8 @@
                 <a href="privacy.html" class="consent-link">Ver política de privacidad</a>.
               </label>
             </div>
-            <button type="submit" id="contact-submit-btn" class="btn-primary" style="justify-content:center">
-              <span>Enviar Mensaje</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <button type="submit" id="contact-submit-btn" class="btn-primary">
+              <span>Enviar mensaje</span>
             </button>
           </form>
         </div>
@@ -426,49 +250,19 @@
     </section>
   </main>
 
-  <!-- Case Study Modal -->
-  <div id="case-study-modal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-content">
-      <button class="modal-close-btn" onclick="closeCaseStudy()" title="Cerrar">&times;</button>
-      <img id="modal-img" src="" alt="" class="modal-header-img" />
-      <div class="modal-body-content">
-        <div id="modal-tags" class="modal-tags"></div>
-        <h2 id="modal-title" class="modal-project-title"></h2>
-        <p id="modal-desc" class="modal-text"></p>
-        <h4 class="modal-section-subtitle">Arquitectura y Decisiones Técnicas</h4>
-        <p id="modal-arch" class="modal-text"></p>
-        <h4 class="modal-section-subtitle">Desafíos de Ingeniería Resueltos</h4>
-        <ul id="modal-challenges" class="modal-feature-list"></ul>
-        <h4 class="modal-section-subtitle">Características Principales</h4>
-        <ul id="modal-features" class="modal-feature-list"></ul>
-        <div class="modal-actions">
-          <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" hidden>
-            <span>Ver demo</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <span>Ver en GitHub</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <button type="button" class="btn-secondary" onclick="closeCaseStudy()">Cerrar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
+  <!-- Pie de página -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-content">
         <p class="footer-copy">
-          &copy; 2026 <strong>Mileidys Agamez Ospino</strong>. Ingeniería de Software, Arquitectura Fullstack &amp; Soluciones de IA.
+          &copy; 2026 <strong>Mileidys Agamez Ospino</strong>.
           <a href="privacy.html" class="footer-privacy-link">Privacidad</a>
         </p>
         <div class="footer-socials">
           <a href="https://github.com/Mileidys10" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub" aria-label="GitHub">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           </a>
-          <a href="mailto:agamezmileidys@gmail.com" class="icon-btn" title="Email" aria-label="Correo electrónico">
+          <a href="mailto:agamezmileidys@gmail.com" class="icon-btn" title="Correo electrónico" aria-label="Correo electrónico">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </div>
@@ -479,4 +273,3 @@
   <script src="js/app.js"></script>
 </body>
 </html>
-
